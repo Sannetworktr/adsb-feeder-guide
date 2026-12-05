@@ -1,10 +1,11 @@
 # ADS-B Feeder Guide
 
-## Connect in three steps
+## Connect, verify and claim
 
-1. Open the [guided ADSB setup](https://www.sannetwork.net/connect/adsb?lang=en). Choose your existing receiver; a second container is not required. New Raspberry Pi users should first install a local decoder using the ADS-B / adsb.im guide.
-2. Sign in, open **Stations → Add station**, give the receiver a name, select **ADSB**, accept the Data Supply Declaration and create its sending connection. Copy the key once. Use a separate connection for each physical receiver and data type. Existing station keys and UUIDs remain valid; do not rotate or recreate them to use this guide.
-3. Follow the generated setup, send real decoded data, then refresh **Stations**, claim the matching station and save its location and equipment. Check accepted uploads and last received time. A TCP connection alone is not evidence of accepted data. Claimed station locations appear on the member map; radio messages and VHF audio need not contain entity positions.
+1. Sign in, then open the [ADSB setup guide](https://www.sannetwork.net/connect/adsb?lang=en). Choose your decoder or local source and name the station.
+2. Create a sending connection for that receiver and data type. Apply the generated setup locally and start the sender. Keep existing keys, UUIDs and feed destinations.
+3. In **Member → Stations**, verify an accepted upload from that connection. If **Check data flow** is available, use it to find the matching station.
+4. Open the claim form, save the location and equipment, then confirm the station and its last-received time under **Stations**.
 
 Keep your existing destinations and decoder configuration. Do not replace a global Ultrafeeder UUID. The setup does not enable redistribution of a third party's data.
 
@@ -46,14 +47,7 @@ adsb,ingest.sannetwork.net,30004,beast_reduce_plus_out,uuid=YOUR_SAN_UUID;
 
 Append this line to the existing `ULTRAFEEDER_CONFIG`; keep every existing destination. Validate the existing Compose project and recreate only its Ultrafeeder service (replace the service name when different):
 
-```sh> [!TIP]
-> **SAN station setup**
-> 1. Sign in, then open the [ADSB setup guide](https://www.sannetwork.net/connect/adsb?lang=en). Choose your decoder or local source and name the station.
-> 2. Create a sending connection for that receiver and data type. Apply the generated setup locally and start the sender. Keep existing keys, UUIDs and feed destinations.
-> 3. In **Member → Stations**, verify an accepted upload from that connection. If **Check data flow** is available, use it to find the matching station.
-> 4. Open the claim form, save the location and equipment, then confirm the station and its last-received time under **Stations**.
-
-
+```sh
 docker compose config --quiet
 docker compose up -d ultrafeeder
 ```
