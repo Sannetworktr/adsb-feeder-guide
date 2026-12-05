@@ -46,7 +46,14 @@ adsb,ingest.sannetwork.net,30004,beast_reduce_plus_out,uuid=YOUR_SAN_UUID;
 
 Append this line to the existing `ULTRAFEEDER_CONFIG`; keep every existing destination. Validate the existing Compose project and recreate only its Ultrafeeder service (replace the service name when different):
 
-```sh
+```sh> [!TIP]
+> **SAN station setup**
+> 1. Sign in, then open the [ADSB setup guide](https://www.sannetwork.net/connect/adsb?lang=en). Choose your decoder or local source and name the station.
+> 2. Create a sending connection for that receiver and data type. Apply the generated setup locally and start the sender. Keep existing keys, UUIDs and feed destinations.
+> 3. In **Member → Stations**, verify an accepted upload from that connection. If **Check data flow** is available, use it to find the matching station.
+> 4. Open the claim form, save the location and equipment, then confirm the station and its last-received time under **Stations**.
+
+
 docker compose config --quiet
 docker compose up -d ultrafeeder
 ```
