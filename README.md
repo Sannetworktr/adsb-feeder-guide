@@ -2,10 +2,10 @@
 
 ## Connect, verify and claim
 
-1. Sign in, then open the [ADSB setup guide](https://www.sannetwork.net/connect/adsb?lang=en). Choose your decoder or local source and name the station.
-2. Create a sending connection for that receiver and data type. Apply the generated setup locally and start the sender. Keep existing keys, UUIDs and feed destinations.
-3. In **Member → Stations**, verify an accepted upload from that connection. If **Check data flow** is available, use it to find the matching station.
-4. Open the claim form, save the location and equipment, then confirm the station and its last-received time under **Stations**.
+1. Open [Feed Data](https://www.sannetwork.net/join?lang=en#data-feed) and choose the ADS-B card, or open [Stations](https://www.sannetwork.net/member?lang=en&service=adsb#stations) directly. Sign in to your SAN account.
+2. Name the receiver, choose the applicable receiver or setup option, accept the Data Supply Declaration, and create the sending connection. Apply the generated setup on your receiver and keep your existing feed destinations. Create a separate connection for each receiver and data type.
+3. After SAN accepts the first real upload for that connection, select **Claim this station**. Save the station country, coordinates, height above mean sea level, receiver and system. Repeat for each station you want to connect.
+4. The Stations map opens at country scale and shows each claimed station as a red ring at its registered location. The map displays station centres, while aircraft, vessels and other observations are available in their respective views.
 
 Keep your existing destinations and decoder configuration. Do not replace a global Ultrafeeder UUID. The setup does not enable redistribution of a third party's data.
 
